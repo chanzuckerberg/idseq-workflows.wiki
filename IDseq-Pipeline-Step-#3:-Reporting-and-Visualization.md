@@ -1,0 +1,78 @@
+
+#### Reports 
+
+The report for each sample returns a number of metrics for each taxonomic ID. The following table defines the metrics presented in the Sample Report.
+
+| Report Metric |Definition |
+|:--------------------:|----------------------|
+| Score | experimental ranking score for prioritizing microbes; computed as ((abs(genus NT Z) * species NT Z * species NT rPM) + (abs(genus NR Z) * species NR Z * species NR rPM)) |
+| Z | experimental method for evaluating prevalence of microbes in your sample as compared to background contaminants. The Z-score computed based on the specified background model |
+| rPM | number of reads aligning to the taxon in the NCBI NR/NT database per million reads sequenced |
+| r | number of reads aligning to the taxon in the NCBI NR/NT database |
+| contig | number of assembled contigs aligning to the taxon in the NCBI NR/NT database |
+| contig r | total number of reads across all assembled contigs |
+| %id | average percent-identity of alignments to NCBI NT/NR  |
+| L | Average length of the local alignment for all contigs |
+| log(1/E) | average log10 transformed expect value of alignments to NCBI NT/NR |
+
+__Background Models__
+
+The z-score provides an estimate of the relative abundance of a taxon in a sample, given the prevalence of those samples in the background. The background model can be specified at the top of the report viewer.
+
+__NT v. NR Counts__
+
+The NCBI NT database contains a collection of nucleotide sequences from several sources, including GenBank, RefSeq, TPA and PDB. Genome, gene and transcript sequence data provide the foundation for biomedical research and discovery. The NCBI NR database is the non-redundant protein database. For interpreting results, NT generally provides higher sensitivity. However, for viruses which relatively high mutation rates, it is possible that reads will not map to NT but instead to NR. 
+
+---- 
+
+#### ERCC quality interpretation
+
+The ERCC reads and total reads are all displayed in "Details" tab in the browser. Total reads can also be obtained from the project sample_table.csv. If you need to programatically obtain the ERCC reads, they can be gotten from the reads_per_gene.star.tab results file as follows:
+
+```
+grep "^ERCC" reads_per_gene.star.tab | awk '{sum += $2} END {print 2*sum}'
+```
+
+That is, filter to all rows starting with "ERCC", sum the second column, then multiply by 2.
+
+The total input RNA (in picograms) for a sample can be estimated using ERCC spike-ins by:
+
+```
+total_pg = ercc_pg / ercc_reads * total_reads
+```
+
+__How does a user view the raw data about the ERCC results?__
+Please ask IDseq support for the gene counts for the project. This includes the ERCC information.
+
+__What is the best way to get a table of ERCC counts for all samples in a project?__
+ERCC counts are in the project sample table, column total_ercc_reads.
+
+---- 
+
+#### Phylogenetic Tree Visualization
+
+__How is the phylogenetic tree built?__
+The tree topology is estimated in a reference-free manner using the [kSNP3 package](https://academic.oup.com/bioinformatics/article/31/17/2877/183216). The kSNP method is explained in more detail in this [manuscript](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0081760). It identifies k-mers that are shared between samples, except for the central character in the k-mer. Differences in the central characters of k-mers are counted as SNPs separating the samples. We use k=13 for viruses and k=19 for bacteria. Once a distance matrix has been estimated in this way, the phylogenetic tree is built using the principle of maximum parsimony.
+
+__How should branch lengths be interpreted?__
+It is a peculiarity of the kSNP3 method that branch lengths only have relative meanings, not absolute ones. Branch lengths should not be used for estimation of divergence times, only for estimation of tree topology.
+
+__How are NCBI references chosen?__
+For each sample, we recover the NCBI accession that had the most reads mapped to it during GSNAP alignment (within the chosen species/genus). We include that NCBI accession on the tree for context. In principle, one NCBI reference will be added per sample, but it is possible that multiple samples share the same top NCBI match.
+
+
+----- 
+
+#### FAQ
+
+__Q:__ Why might I be seeing many reads to NR but few reads to NT?
+
+__A:__ Especially for viral mutations, you may see many NR matches (still generating matched proteins) but no NT matches.
+
+__Q:__ Why might I be seeing many reads to NT but few reads to NR?
+
+__A:__ You may notice the unusual profile of, say, 100K+ reads aligning to a virus by NT and nothing by NR. This can be explained by all these reads mapping to a non-coding region of a virus (which is a little weird in the context of viruses, but a real result. Meanwhile, this is a more common case for bacteria and eukaryotes). In this example, you may see a separate set of hits with opposite pattern (0-very low NT aligned reads & crazy high # reads aligned to NR) but this is only seen on IDseq report page (for both reads and contig results). The contig summary file indicates large contigs with high % sequence identity at nt level and high % contig covered. In these cases you may want to focus on the one with a significantly lower e-value (indicating higher significance). [Thanks AK]
+
+
+
+
