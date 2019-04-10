@@ -1,6 +1,4 @@
 
-----
-
 #### Overview
 
 After host filtration, a series of pipeline steps are performed to assign taxonomic IDs to non-host reads. This process involves three main steps.
