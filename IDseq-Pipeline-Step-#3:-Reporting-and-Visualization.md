@@ -73,6 +73,12 @@ __Q:__ Why might I be seeing many reads to NT but few reads to NR?
 
 __A:__ You may notice the unusual profile of, say, 100K+ reads aligning to a virus by NT and nothing by NR. This can be explained by all these reads mapping to a non-coding region of a virus (which is a little weird in the context of viruses, but a real result. Meanwhile, this is a more common case for bacteria and eukaryotes). In this example, you may see a separate set of hits with opposite pattern (0-very low NT aligned reads & crazy high # reads aligned to NR) but this is only seen on IDseq report page (for both reads and contig results). The contig summary file indicates large contigs with high % sequence identity at nt level and high % contig covered. In these cases you may want to focus on the one with a significantly lower e-value (indicating higher significance). [Thanks AK]
 
+__Q:__Why don't my reads NT_r sum up to the total expected after host filtering?
+
+__A:__ There are three reasons why this may occur:
+1. The reads didn't align at all and therefore are in the unaligned_fasta.
+2. The reads align to a blacklist accession/taxid (cloning vectors, etc.) and therefore are given -1 in the hitsummary2 and won't be counted towards total.
+3. The reads align to deuterosomes and therefore are filtered out prior to displaying the report.
 
 
 
