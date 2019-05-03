@@ -38,8 +38,8 @@ The samples table contains a series of metrics to summarize the quality of indiv
 | Location | User-defined location from which the sample was collected. |
 | Passed Filters | The percentage of reads that came out of step (8) of the host filtration and QC steps as compared to what went in at step (1). |
 | Passed QC  | The percentage of reads that came out of PriceSeq, step (3) of the host filtration and QC steps, compared to what went in at step (1). |
-| Total Reads* | The total number of reads uploaded in .fastq format. |
-| DCR* | Duplicate Compression Ratio; The ratio of sequences prior to cd-hit-dup versus after duplicate removal. High values indicate the presence of more duplicate reads, indicating lower library complexity. |
+| Total Reads* | The total number of reads uploaded. |
+| DCR* | Duplicate Compression Ratio; The ratio of sequences present prior to running cd-hit-dup (duplicate removal) vs after duplicate removal. High values indicate the presence of more duplicate reads, indicating lower library complexity. |
 | ERCC reads* | The total number of reads aligning to ERCC (External RNA Controls Consortium) sequences. |
 | Notes* | User-supplied notes.  |
 | Nucleotide Type* | User-selected metadata field indicating the nucleotide type (RNA, DNA). |
