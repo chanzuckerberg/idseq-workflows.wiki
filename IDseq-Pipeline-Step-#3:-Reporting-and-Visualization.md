@@ -23,6 +23,26 @@ __NT v. NR Counts__
 
 The NCBI NT database contains a collection of nucleotide sequences from several sources, including GenBank, RefSeq, TPA and PDB. Genome, gene and transcript sequence data provide the foundation for biomedical research and discovery. The NCBI NR database is the non-redundant protein database. For interpreting results, NT generally provides higher sensitivity. However, for viruses which relatively high mutation rates, it is possible that reads will not map to NT but instead to NR. 
 
+----
+
+#### Samples Table
+
+|    Report Metric    |Definition |
+|:----------------------------:|----------------------|
+| Host | User-selected organism from which this sample was collected; this value is selected by the user at sample upload and dictates which genomes are used for inital host subtraction pipeline steps.  |
+| Location | User-defined location from which the sample was collected. |
+| Passed Filters | The percentage of reads that came out of step (8) of the host filtration and QC steps as compared to what went in at step (1). |
+| Passed QC  | The percentage of reads that came out of PriceSeq, step (3) of the host filtration and QC steps, compared to what went in at step (1). |
+| Total Reads | The total number of reads uploaded in .fastq format. |
+| DCR | Duplicate Compression Ratio; The ratio of sequences prior to cd-hit-dup versus after duplicate removal. High values indicate the presence of more duplicate reads, indicating lower library complexity. |
+| ERCC reads | The total number of reads aligning to ERCC (External RNA Controls Consortium) sequences. |
+| Notes | User-supplied notes.  |
+| Nucleotide Type | User-selected metadata field indicating the nucleotide type (RNA, DNA). |
+| Sample Type | User-supplied metadata field indicating the sample type. |
+| SubSampled Fraction | After host filtration and QC, the remaining reads are subsampled to 1 million fragments (2 million paired reads). This field indicates the ratio of subsampled reads to total reads passing host filtration and QC steps. |
+| Total Runtime | The total time required by the IDseq pipeline to process .fastq files into IDseq reports. |
+
+
 ---- 
 
 #### ERCC quality interpretation
