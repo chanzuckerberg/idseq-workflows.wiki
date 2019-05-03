@@ -32,7 +32,7 @@ The samples table contains a series of metrics to summarize the quality of indiv
 
 |    Samples Table Metric    |Definition |
 |:----------------------------:|----------------------|
-| Sample <img width=400/>| The user-defined sample name.<img width=200/> |
+| Sample<img width=400/>| The user-defined sample name.<img width=200/> |
 | Uploaded On | The date on which the sample was initially uploaded to IDseq. |
 | Host | User-selected organism from which this sample was collected; this value is selected by the user at sample upload and dictates which genomes are used for inital host subtraction pipeline steps.  |
 | Location | User-defined location from which the sample was collected. |
