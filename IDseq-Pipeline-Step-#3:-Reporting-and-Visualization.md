@@ -28,12 +28,11 @@ The NCBI NT database contains a collection of nucleotide sequences from several 
 
 #### Samples Table
 
-The samples table contains a series of metrics to summarize the quality of individual samples at a high level. These include relevant metadata fields and stats on QC obtained during the Host Filtration and QC steps of the pipeline. The following table defines the values in the Samples Table. The default columns are listed first, but the user also has the ability to select additional columns, which are marked with an asterisk*.
+The samples table contains a series of metrics to summarize the quality of individual samples. These include relevant metadata fields as well as QC metrics obtained during the Host Filtration and QC steps of the pipeline. The following table defines each of the values in the Samples Table. Default columns are listed first, but the user may choose to view additional columns, marked with an asterisk*.
 
 |    Samples Table Metric    |Definition |
 |:----------------------------:|----------------------|
-|<img width=400/>|<img width=200/>|
-| Sample | The user-defined sample name. |
+| Sample <img width=400/>| The user-defined sample name.<img width=200/> |
 | Uploaded On | The date on which the sample was initially uploaded to IDseq. |
 | Host | User-selected organism from which this sample was collected; this value is selected by the user at sample upload and dictates which genomes are used for inital host subtraction pipeline steps.  |
 | Location | User-defined location from which the sample was collected. |
