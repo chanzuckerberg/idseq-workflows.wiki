@@ -274,7 +274,7 @@ __Output:__
 
 
 
-[__Step 5: RunLZW](https://github.com/chanzuckerberg/idseq-dag/blob/master/idseq_dag/steps/run_lzw.py):
+[__Step 5: RunLZW__](https://github.com/chanzuckerberg/idseq-dag/blob/master/idseq_dag/steps/run_lzw.py):
 
 __Reasoning:__ Remove low-complexity reads to mitigate challenges in aligning repetitive sequences.
 
