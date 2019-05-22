@@ -79,7 +79,7 @@ hg38_pantro5.fa
 
 #### Pipeline Input
 
-[__RunValidateInput __](https://github.com/chanzuckerberg/idseq-dag/blob/master/idseq_dag/steps/run_validate_input.py)
+[__RunValidateInput__](https://github.com/chanzuckerberg/idseq-dag/blob/master/idseq_dag/steps/run_validate_input.py)
 
 __Input:__ raw .fastq files
 
@@ -167,8 +167,8 @@ PE|SE
 -phred33 
 [input_files] 
 [output_files] 
-ILLUMINACLIP:{adapter_fasta}:2:30:10 
-MINLEN:75
+ILLUMINACLIP:{adapter_fasta}:2:30:10:8:true
+MINLEN:35
 ```
 
 Where, the adapter_fasta for single-end reads is: __illumina_TruSeq3-SE.fasta__
@@ -212,7 +212,7 @@ __Output:__
 - trimmomatic1.fastq
 - trimmomatic2.fastq
 
-__note:__ the output reads at this step include full-length reads that have no adapter, plus reads where the adapter has been identified and lopped off, leaving a shorter read (but not shorter than 75nt).
+__note:__ the output reads at this step include full-length reads that have no adapter, plus reads where the adapter has been identified and lopped off, leaving a shorter read (but not shorter than 35nt). In cases where the insert size is small, resulting in adapter read-through, R2 will be a direct reverse complement of R1; the "true" parameter enables these reads to be saved for downstream analysis.
 
 
 [__Step 3: RunPriceSeq__](https://github.com/chanzuckerberg/idseq-dag/blob/master/idseq_dag/steps/run_priceseq.py) 
