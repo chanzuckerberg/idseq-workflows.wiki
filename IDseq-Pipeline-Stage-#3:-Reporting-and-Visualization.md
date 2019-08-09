@@ -62,7 +62,7 @@ That is, filter to all rows starting with "ERCC", sum the second column, then mu
 The total input RNA (in picograms) for a sample can be estimated using ERCC spike-ins by:
 
 ```
-total_pg = ercc_pg / ercc_reads * (total_reads - total_ercc_reads)
+input_pg = ercc_pg / ercc_reads * (total_reads - total_ercc_reads)
 ```
 
 __How does a user view the raw data about the ERCC results?__
