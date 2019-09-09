@@ -7,9 +7,9 @@ The report for each sample returns a number of metrics for each taxonomic ID. Th
 |:--------------------:|----------------------|
 | Score | experimental ranking score for prioritizing microbes; computed as ((abs(genus NT Z) * species NT Z * species NT rPM) + (abs(genus NR Z) * species NR Z * species NR rPM)) |
 | Z | experimental method for evaluating prevalence of microbes in your sample as compared to background contaminants. The Z-score computed based on the specified background model |
-| rPM | number of reads aligning to the taxon in the NCBI NR/NT database per million reads sequenced |
-| r | number of reads aligning to the taxon in the NCBI NR/NT database |
-| contig | number of assembled contigs aligning to the taxon in the NCBI NR/NT database |
+| rPM | number of reads aligning to the taxon in the NCBI NT/NR database per million reads sequenced |
+| r | number of reads aligning to the taxon in the NCBI NT/NR database |
+| contig | number of assembled contigs aligning to the taxon in the NCBI NT/NR database |
 | contig r | total number of reads across all assembled contigs |
 | %id | average percent-identity of alignments to NCBI NT/NR  |
 | L | Average length of the local alignment for all contigs |
