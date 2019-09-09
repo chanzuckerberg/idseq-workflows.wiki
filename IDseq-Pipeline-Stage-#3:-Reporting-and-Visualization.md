@@ -12,7 +12,7 @@ The report for each sample returns a number of metrics for each taxonomic ID. Th
 | contig | number of assembled contigs aligning to the taxon in the NCBI NT/NR database |
 | contig r | total number of reads across all assembled contigs |
 | %id | average percent-identity of alignments to NCBI NT/NR  |
-| L | Average length of the local alignment for all contigs |
+| L | Average length of the local alignment for all contigs and reads assigned to this taxon |
 | log(1/E) | average log10 transformed expect value of alignments to NCBI NT/NR |
 
 __Background Models__
