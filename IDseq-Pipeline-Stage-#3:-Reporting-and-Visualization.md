@@ -5,15 +5,15 @@ The report for each sample returns a number of metrics for each taxonomic ID. Th
 
 | Report Metric |Definition |
 |:--------------------:|----------------------|
-| Score | experimental ranking score for prioritizing microbes; computed as ((abs(genus NT Z) * species NT Z * species NT rPM) + (abs(genus NR Z) * species NR Z * species NR rPM)) |
-| Z | experimental method for evaluating prevalence of microbes in your sample as compared to background contaminants. The Z-score computed based on the specified background model |
-| rPM | number of reads aligning to the taxon in the NCBI NT/NR database per million reads sequenced |
-| r | number of reads aligning to the taxon in the NCBI NT/NR database |
-| contig | number of assembled contigs aligning to the taxon in the NCBI NT/NR database |
-| contig r | total number of reads across all assembled contigs |
-| %id | average percent-identity of alignments to NCBI NT/NR  |
+| Score | Experimental ranking score for prioritizing microbes based on abundance within the sample (rPM) as well as compared to control samples (z-score); computed as ((abs(genus NT Z) * species NT Z * species NT rPM) + (abs(genus NR Z) * species NR Z * species NR rPM)) |
+| Z | Z-score statistic, used for evaluating prevalence of microbes in your sample as compared to background contaminants. The Z-score computed based on the specified background model. |
+| rPM | Number of reads aligning to the taxon in the NCBI NT/NR database, per million reads sequenced |
+| r | Number of reads aligning to the taxon in the NCBI NT/NR database |
+| contig | Number of assembled contigs aligning to the taxon in the NCBI NT/NR database |
+| contig r | Total number of reads aligning to all assembled contigs for this taxon |
+| %id | Average percent-identity of alignments to NCBI NT/NR  |
 | L | Average length of the local alignment for all contigs and reads assigned to this taxon |
-| log(1/E) | average log10 transformed expect value of alignments to NCBI NT/NR |
+| log(1/E) | Average log10 transformed expect value (e-value) of alignments to NCBI NT/NR |
 
 __Background Models__
 
