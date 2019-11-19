@@ -1,0 +1,1 @@
+To deploy a new Docker image after you've added dependencies, find the idseq_dag image in AWS ECR, click "View push commands" in the top right corner, and follow the instructions.
