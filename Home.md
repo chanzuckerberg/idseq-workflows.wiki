@@ -1,6 +1,4 @@
-Welcome to the idseq-dag wiki!
-
-# IDseq Pipeline
+# IDseq Workflows
 
 ### Overview
 
@@ -16,7 +14,7 @@ A collaborative open project of [Chan Zuckerberg Initiative](https://www.chanzuc
 Check out our repositories:
 
 * [idseq-web](https://github.com/chanzuckerberg/idseq-web) - Frontend portal 
-* [idseq-dag](https://github.com/chanzuckerberg/idseq-dag) - Bioinformatics pipeline and workflow engine (here)
+* [idseq-dag](https://github.com/chanzuckerberg/idseq-workflows) - Bioinformatics pipeline and workflow engine (here)
 * [idseq-cli](https://github.com/chanzuckerberg/idseq-cli) - Command line upload interface
 * [idseq-bench](https://github.com/chanzuckerberg/idseq-bench) - Pipeline benchmarking tools
 
@@ -29,7 +27,9 @@ The documentation presented here reflects the current IDseq pipeline status and 
 
 
 
-The pipeline relies on a variety of different softwares, whose versions are listed below. The most up-to-date version information can be found in the [dockerfile](https://github.com/chanzuckerberg/idseq-dag/blob/master/Dockerfile)
+The pipeline relies on a variety of different software, whose versions are listed below.
+The most up-to-date version information can be found in the
+[Dockerfile](https://github.com/chanzuckerberg/idseq-workflows/blob/main/short-read-mngs/Dockerfile).
 
 | Dependency | Version |
 |:--------------------:|----------------------|
