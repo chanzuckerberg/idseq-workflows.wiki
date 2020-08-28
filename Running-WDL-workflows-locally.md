@@ -30,13 +30,16 @@ This configuration can also be set using a [cfg file](https://miniwdl.readthedoc
 ## Fetch workflows
 
 Change into some working directory (on the spacious scratch volume, if planning full-scale operations). Clone the chanzuckerberg/idseq-workflows git repository containing the WDL and Docker source files. 
-`git clone https://github.com/chanzuckerberg/idseq-workflows.git`
+
+```bash
+git clone https://github.com/chanzuckerberg/idseq-workflows.git
+```
 
 ## Pull or build Docker image
 
-We can either pull the Docker image from our GitHub Packages registry, or build it locally from the Dockerfile (which downloads resources from numerous web locations).
+We can either pull the Docker image from a GitHub Packages registry, or build it locally from the Dockerfile (which downloads resources from numerous web locations).
 
-To pull the existing image, see the [Packages page for idseq-short-read-mngs-public](https://github.com/chanzuckerberg/idseq-workflows/packages/357015) and note the current image tag. At the command line, first `[docker login](https://docs.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages)` to the GitHub packages registry using a [personal access token](https://docs.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages), then `docker pull` the current tag. (You can use any GitHub account to log in, but you must log in.)
+To pull the existing image, see the [Packages page for idseq-short-read-mngs-public](https://github.com/chanzuckerberg/idseq-workflows/packages/357015) and note the current image tag. At the command line, first [`docker login`](https://docs.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages) to the GitHub packages registry using a [personal access token](https://docs.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages), then `docker pull` the current tag. (You can use any GitHub account to log in, but you must log in.)
 
 Building the image from the Dockerfile takes several minutes, but doesn’t require logging in anywhere. To build it, 
 
@@ -67,7 +70,7 @@ Breaking this down,
 
 The first attempt will take some time to download the reference databases. Thereafter, if miniwdl download caching is enabled as suggested above, running this or other small samples should take just a few minutes.
 
-When the run completes, miniwdl prints a large JSON structure with all the outputs and output file paths in the created run directory. The [miniwdl documentation has more information](https://miniwdl.readthedocs.io/en/latest/runner_reference.html#i-o-and-run-directory-structure)about the run directory’s organization.
+When the run completes, miniwdl prints a large JSON structure with all the outputs and output file paths in the created run directory. The [miniwdl documentation has more information](https://miniwdl.readthedocs.io/en/latest/runner_reference.html#i-o-and-run-directory-structure) about the run directory’s organization.
 
 The aggregated metrics for every taxon identified by the IDseq short-read-mngs workflow can be found in the output file `out/postprocess.refined_taxon_count_out_assembly_refined_taxon_counts_with_dcr_json/refined_taxon_counts_with_dcr.json` 
 
