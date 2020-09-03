@@ -106,5 +106,5 @@ MG049915.1_0__benchmark_lineage_0_37124_11019_11018__s0000000838/2      1       
 
 ## Full metagenomics run
 
-To run the workflow on the full metagenomics databases used by the IDseq production system, we recommend starting with an Amazon EC2 r5d.24xlarge or i3.8xlarge instance in us-west-2. Such a powerful compute node is needed in part because of the need to store the huge databases on local scratch disks for efficient random access, up to 3.5 TiB during a large run. (To keep this tutorial self-contained, we describe running everything on one compute node; in a production system like IDseq, one would distribute various WDL tasks and associated databases on several smaller nodes.)
+To run the workflow on the full metagenomics databases used by the IDseq production system, we recommend starting with an Amazon EC2 r5d.24xlarge or i3.8xlarge instance in us-west-2. Such a powerful compute node is needed in part because of the need to store the huge databases on local disks for speedy random access, up to 3.5 TiB during a large run. (To keep this tutorial self-contained, we describe running everything on one compute node; in a production system like IDseq, one would distribute various WDL tasks and associated databases on several smaller nodes.)
 
