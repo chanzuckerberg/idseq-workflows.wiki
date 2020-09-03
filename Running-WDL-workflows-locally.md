@@ -8,8 +8,6 @@ The pipeline receives FASTQ or FASTA inputs and processes them through numerous 
 
 We’ll walk through each of these, first with small reference databases (representing viral sequences only), then the full-scale metagenomic versions.
 
-Full-scale processing should be provisioned a Linux compute node with least 48 CPU, 384 GB RAM, and 2TB scratch disk space. Due to the large S3 databases, we recommend starting with an Amazon EC2 r5d.16xlarge instance in us-west-2 (with the NVMe instance store volumes striped in a RAID0 array, and Docker storage relocated there).
-
 *Historical note*: before being packaged in WDL (2020), the pipeline was orchestrated within a custom framework, [idseq-dag](https://github.com/chanzuckerberg/idseq-dag). IDseq is currently in a transition phase where the high-level pipeline is expressed in WDL, while the logic for individual steps largely resides in idseq-dag modules; and the WDL tasks just invoke the latter. The idseq-dag portions may recede slowly over time, as new and revised steps are implemented first as WDL tasks.
 
 ## Install & configure miniwdl and other dependencies
@@ -68,7 +66,7 @@ Breaking this down,
 * The pair of FASTQ files are small, synthetic read sets included for benchmarking
 * `local_test_viral.yml` supplies boilerplate workflow inputs, such as the S3 paths for the viral reference databases
 
-The first attempt will take some time to download the reference databases. Thereafter, if miniwdl download caching is enabled as suggested above, running this or other small samples should take just a few minutes.
+The first attempt will take some time to download the reference databases (about 6 GiB total). Thereafter, if miniwdl download caching is enabled as suggested above, running this or other small samples should take just a few minutes.
 
 When the run completes, miniwdl prints a large JSON structure with all the outputs and output file paths in the created run directory. The [miniwdl documentation has more information](https://miniwdl.readthedocs.io/en/latest/runner_reference.html#i-o-and-run-directory-structure) about the run directory’s organization.
 
@@ -108,4 +106,5 @@ MG049915.1_0__benchmark_lineage_0_37124_11019_11018__s0000000838/2      1       
 
 ## Full metagenomics run
 
-* To be detailed
+To run the workflow on the full metagenomics databases used by the IDseq production system, we recommend starting with an Amazon EC2 r5d.24xlarge or i3.8xlarge instance in us-west-2. Such a powerful compute node is needed in part because of the need to store the huge databases on local scratch disks for efficient random access (up to 3.5 TiB during a large run). To keep this tutorial self-contained, we will describe an approach with everything on one compute node; in a production system (as in IDseq), one would more likely distribute various WDL tasks on right-sized nodes.
+
