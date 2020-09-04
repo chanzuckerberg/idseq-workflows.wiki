@@ -112,7 +112,8 @@ Launch the instance using an Ubuntu base image and install packages `python3-pip
 
 ```bash
 NVME_DISKS=(/dev/disk/by-id/nvme-Amazon_EC2_NVMe_Instance_Storage_AWS?????????????????)
-mdadm --create /dev/md0 --force --auto=yes --level=0 --chunk=256 --raid-devices=${#NVME_DISKS[@]} ${NVME_DISKS[@]}
+mdadm --create /dev/md0 --force --auto=yes --level=0 --chunk=256 \
+    --raid-devices=${#NVME_DISKS[@]} ${NVME_DISKS[@]}
 mkfs.xfs /dev/md0
 mount /dev/md0 /mnt
 chown -R ubuntu /mnt
