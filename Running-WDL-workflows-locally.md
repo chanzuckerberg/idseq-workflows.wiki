@@ -106,5 +106,34 @@ MG049915.1_0__benchmark_lineage_0_37124_11019_11018__s0000000838/2      1       
 
 ## Full metagenomics run
 
-To run the workflow on the full metagenomics databases used by the IDseq production system, we recommend starting with an Amazon EC2 r5d.24xlarge or i3.8xlarge instance in us-west-2. Such powerful instance types are needed in part to store the huge databases on local disks for speedy random access, up to 3.5 TiB during a large run. (To keep this tutorial self-contained, we run everything on one huge compute node; in a production system like IDseq, one would distribute WDL tasks and associated databases on several fit-for-purpose nodes.)
+To run the workflow on the full metagenomics databases used by IDseq, we recommend starting with an Amazon EC2 r5d.24xlarge or i3.8xlarge instance in us-west-2. Such powerful instance types are needed to store the full-size databases on local disks for speedy random access, up to 3.5 TiB during a large run. (To keep this tutorial self-contained, we run everything on one big compute node; in a production system like IDseq, one would distribute the WDL tasks & databases on several fit-for-purpose nodes.)
 
+Launch the instance using an Ubuntu base image and install packages `python3-pip docker git-core mdadm`. If, like EC2 instances, the available scratch disk space is divided among several virtual devices, then perform steps like the following to stripe them in a RAID0 array, creating one large volume:
+
+```bash
+NVME_DISKS=(/dev/disk/by-id/nvme-Amazon_EC2_NVMe_Instance_Storage_AWS?????????????????)
+mdadm --create /dev/md0 --force --auto=yes --level=0 --chunk=256 --raid-devices=${#NVME_DISKS[@]} ${NVME_DISKS[@]}
+mkfs.xfs /dev/md0
+mount /dev/md0 /mnt
+chown -R ubuntu /mnt
+```
+
+Check `df -h` to verify that `/mnt` has &ge; 3.5T space. Next, reconfigure Docker so that containers operate on the scratch volume, and so that the default `ubuntu` user can control it:
+
+```
+echo '{"data-root": "/mnt/docker"}' >> /etc/docker/daemon.json
+service restart docker
+usermod -aG docker ubuntu
+```
+
+Follow the steps above to set up miniwdl and its download cache. The download cache is practically required for the full metagenomics databases, as some databases are reused by different workflow steps. Since the full runs take some hours, you may also wish to set up `byobu` and/or `mosh` to avoid losing work to SSH timeouts.
+
+Change into a working directory under `mnt` and, as above, clone `idseq-workflows` and pull or build the Docker image. Then launch the same small synthetic FASTQ pair on the full databases:
+
+```bash
+miniwdl run idseq-workflows/short-read-mngs/local_driver.wdl \
+    docker_image_id=<<TAG>> \
+    fastqs_0=idseq-workflows/tests/short-read-mngs/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R1.fastq.gz \
+    fastqs_1=idseq-workflows/tests/short-read-mngs/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R2.fastq.gz \
+    -i idseq-workflows/tests/short-read-mngs/local_test.yml --verbose
+```
