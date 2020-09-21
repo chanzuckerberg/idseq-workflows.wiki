@@ -250,13 +250,15 @@ __note:__ These output files are now .fasta format, as opposed to previous .fast
 
 [__Step 4: RunCDHitDup__](https://github.com/chanzuckerberg/idseq-dag/blob/master/idseq_dag/steps/run_cdhitdup.py)
 
-__Reasoning:__ Remove duplicate reads.
+__Reasoning:__ Remove / identify duplicate reads. In IDseq versions prior to v4.0 cd-hit-dup would remove duplicates. In IDseq versions v4.0 and later, cd-hit-dup is used to identify duplicates (and therefore compute the duplicate compression ratio, DCR), but they are not removed from the analysis.
 
 __Input:__
 - priceseq1.fa
 - priceseq2.fa
 
 __Process:__
+
+*Prior to IDseq v4.0*
 
 ```
 cd-hit-dup 
@@ -267,6 +269,19 @@ cd-hit-dup
 ```
 
 Per the CDHit Documentation, available [here](https://github.com/weizhongli/cdhit/wiki), this command uses a 0.05 threshold for the number of mismatches - indicating that if two reads are > 95% similar they will be considered duplicates. It uses only the first/last 70 bases of each read to do the analysis on sequence similarity. 
+
+*After IDseq v4.0*
+
+```
+cd-hit-dup 
+-i {input_fasta}
+-o {output_fasta}
+-e 0.0
+-u 70
+```
+
+Per the CDHit Documentation, available [here](https://github.com/weizhongli/cdhit/wiki), this command requires identical matches to be considered duplicates. It uses only the first/last 70 bases of each read to do the analysis on sequence similarity. 
+
 
 __Output:__
 - dedup1.fa
