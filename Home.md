@@ -37,7 +37,7 @@ The most up-to-date version information can be found in the
 | STAR | 2.5.3a |
 | Trimmomatic | 0.38 |
 | PriceSeqFilter | [source](http://derisilab.ucsf.edu/software/price/PriceSource140408.tar.gz) |
-| cd-hit-dup | 4.6.8  |
+| [idseq-dedup](https://github.com/chanzuckerberg/idseq-dedup) | 1.0  |
 | HTSeq | 0.6.1 |
 | Bowtie2 | 2.3.2 |
 | Gsnap | [source 2017-11-15](http://research-pub.gene.com/gmap/src/gmap-gsnap-2017-11-15.tar.gz) |
