@@ -2,14 +2,14 @@ The IDseq pipeline supports Illumina sequencing reads from single- or paired-end
 
 The sequence of steps referred to collectively as "Host Filtering and QC" are as follows: 
 
-1. STAR to filter out host
-2. Trimmomatic to trim Illumina adapters
+1. Initial host filtration using STAR
+2. Trim sequencing adapters using Trimmomatic
 3. Quality filter using PriceSeq
-4. CD-HIT-DUP to collapse duplicate reads
-5. LZW complexity filter
-6. Bowtie2 to filter out host 
-7. subsampling to 1 million fragments (reads/read-pairs) if > 1M remain after step (6) 
-8. GSNAP to filter out human
+4. Identify duplicate reads using idseq-dedup (note: prior to pipeline version 6.0, IDseq used CD-HIT-DUP for duplicate identification)
+5. Filter out low complexity sequences using LZW 
+6. Filter out remaining host sequences using Bowtie2
+7. Subsampling to 1 million fragments (reads/read-pairs) if > 1M remain after step (6)
+8. Filter out human sequences, regardless of host (using STAR, Bowtie2, and GSNAP)
 
 
 Alignment of reads to NCBI NR and NT databases is computationally intensive. In many metagenomic NGS samples for pathogen identification, the majority of sequencing reads belong to the host from which the sample was taken. Therefore, to reduce the total input to downstream microbial alignment steps, rapid host filtration and QC steps are applied. 
@@ -250,7 +250,7 @@ __note:__ These output files are now .fasta format, as opposed to previous .fast
 
 [__Step 4: RunCDHitDup__](https://github.com/chanzuckerberg/idseq-dag/blob/master/idseq_dag/steps/run_cdhitdup.py)
 
-__Reasoning:__ Remove / identify duplicate reads. In IDseq versions prior to v4.0 cd-hit-dup would remove duplicates. In IDseq versions v4.0 and later, cd-hit-dup is used to identify duplicates (and therefore compute the duplicate compression ratio, DCR), but they are not removed from the analysis.
+__Reasoning:__ Remove / identify duplicate reads. In IDseq versions prior to v4.0 cd-hit-dup would remove duplicates. Since IDseq v4.0 tools are used to identify duplicates (and therefore compute the duplicate compression ratio, DCR), but they are not removed from the analysis. In particular, cd-hit-dup was used for duplicate identification prior to pipeline v6.0 and idseq-dedup is used for duplicate identification in IDseq versions v6.0 and later.
 
 __Input:__
 - priceseq1.fa
@@ -280,7 +280,17 @@ cd-hit-dup
 -u 70
 ```
 
+*After IDseq v6.0*
+```
+idseq-dedup 
+-l 70 
+-i my-fasta.fasta 
+-o my-deduped-fasta.fasta
+```
+
 Per the CDHit Documentation, available [here](https://github.com/weizhongli/cdhit/wiki), this command requires identical matches to be considered duplicates. It uses only the first/last 70 bases of each read to do the analysis on sequence similarity. 
+
+[idseq-dedup](https://github.com/chanzuckerberg/idseq-dedup) is configured to replicate the above behavior, using. the first/last 70 bases of each read.
 
 
 __Output:__
