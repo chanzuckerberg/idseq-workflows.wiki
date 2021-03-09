@@ -8,8 +8,6 @@ The pipeline receives FASTQ or FASTA inputs and processes them through numerous 
 
 We’ll walk through each of these, first with small reference databases (representing viral sequences only), then the full-scale metagenomic versions.
 
-*Historical note*: before being packaged in WDL (2020), the pipeline was orchestrated within a custom framework, [idseq-dag](https://github.com/chanzuckerberg/idseq-dag). IDseq is currently in a transition phase where the high-level pipeline is expressed in WDL, while the logic for individual steps largely resides in idseq-dag modules; and the WDL tasks just invoke the latter. The idseq-dag portions may recede slowly over time, as new and revised steps are implemented first as WDL tasks.
-
 ## Install & configure miniwdl and other dependencies
 
 Prepare to run the workflow by setting up [miniwdl](https://github.com/chanzuckerberg/miniwdl), a local WDL runner. Follow its [Getting Started](https://miniwdl.readthedocs.io/en/latest/getting_started.html) guide to begin. Briefly, this will entail (i) installing miniwdl using pip3 or conda, (ii) installing docker & configuring it so that the Unix user can control it *without* sudo, and (iii) trying `miniwdl run_self_test`. We will also need `git` available.
@@ -33,24 +31,38 @@ Change into some working directory (on the spacious scratch volume, if planning 
 git clone https://github.com/chanzuckerberg/idseq-workflows.git
 ```
 
+## Configure scratch space
+Test runs of the workflow require several gigabytes of scratch space. If running on an EC2 instance, you may want to expand your root EBS volume or [mount instance storage](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/add-instance-store-volumes.html), as well as [relocate the Docker image storage directory](https://docs.docker.com/config/daemon/systemd/#runtime-directory-and-storage-driver). When running miniwdl, use the `--dir DIR` option to use the given DIR as scratch space; for example, if your instance storage is mounted on /mnt (Ubuntu default), use `miniwdl --dir /mnt` to run there. If you plan to run the idseq-workflows test suite, set `TMPDIR` to your directory using `export TMPDIR=/mnt`.
+
 ## Pull or build Docker image
 
 We can either pull the Docker image from a GitHub Packages registry, or build it locally from the Dockerfile (which downloads resources from numerous web locations).
 
-To pull the existing image, see the [Packages page for idseq-short-read-mngs-public](https://github.com/chanzuckerberg/idseq-workflows/packages/357015) and note the current image tag. At the command line, first [`docker login`](https://docs.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages) to the GitHub packages registry using a [personal access token](https://docs.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages), then `docker pull` the current tag. (You can use any GitHub account to log in, but you must log in.)
+To pull the existing image, see the [Packages page for idseq-workflows](https://github.com/orgs/chanzuckerberg/packages?repo_name=idseq-workflows). Browse to the image for the workflow you need to run, and note the current image tag. At the command line, first [`docker login`](https://docs.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages) to the GitHub packages registry using a [personal access token](https://docs.github.com/en/packages/using-github-packages-with-your-projects-ecosystem/configuring-docker-for-use-with-github-packages), then `docker pull` the current tag. (You can use any GitHub account to log in, but you must log in.)
 
 Building the image from the Dockerfile takes several minutes, but doesn’t require logging in anywhere. To build it, 
 
 ```bash
+docker build -t idseq-consensus-genome idseq-workflows/consensus-genome
+```
+or
+```bash
 docker build -t idseq-short-read-mngs idseq-workflows/short-read-mngs
 ```
 
-and note the local tag `idseq-short-read-mngs`.
+and note the local tag (`idseq-consensus-genome` or `idseq-short-read-mngs`).
 
 ## Test with synthetic input & small databases
 
 First let’s run the workflow on small, synthetic FASTQ reads using small reference databases (containing only viral sequences).
 
+#### consensus-genomes
+```bash
+miniwdl run run.wdl technology=ONT sample=test docker_image_id=<<TAG>> \
+fastqs_0=idseq-workflows/consensus-genome/test/Ct20K.fastq.gz \
+--input idseq-workflows/consensus-genome/test/local_test.yml --verbose
+```
+#### short-read-mngs
 ```bash
 miniwdl run idseq-workflows/short-read-mngs/local_driver.wdl \
     docker_image_id=<<TAG>> \
@@ -138,3 +150,5 @@ miniwdl run idseq-workflows/short-read-mngs/local_driver.wdl \
     fastqs_1=idseq-workflows/tests/short-read-mngs/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R2.fastq.gz \
     -i idseq-workflows/tests/short-read-mngs/local_test.yml --verbose
 ```
+
+*Historical note*: before being packaged in WDL (2020), the short-read-mngs pipeline was orchestrated within a custom framework, [idseq-dag](https://github.com/chanzuckerberg/idseq-dag). IDseq is currently in a transition phase where the high-level pipeline is expressed in WDL, while the logic for individual steps largely resides in idseq-dag modules; and the WDL tasks just invoke the latter. The idseq-dag portions may recede slowly over time, as new and revised steps are implemented first as WDL tasks.
