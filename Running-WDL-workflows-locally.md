@@ -58,7 +58,7 @@ First let’s run the workflow on small, synthetic FASTQ reads using small refer
 
 #### consensus-genomes
 ```bash
-miniwdl run run.wdl technology=ONT sample=test docker_image_id=<<TAG>> \
+miniwdl run idseq-workflows/consensus-genome/run.wdl technology=ONT sample=test docker_image_id=<<TAG>> \
 fastqs_0=idseq-workflows/consensus-genome/test/Ct20K.fastq.gz \
 --input idseq-workflows/consensus-genome/test/local_test.yml --verbose
 ```
@@ -146,8 +146,8 @@ Change into a working directory under `mnt` and, as above, clone `idseq-workflow
 ```bash
 miniwdl run idseq-workflows/short-read-mngs/local_driver.wdl \
     docker_image_id=<<TAG>> \
-    fastqs_0=idseq-workflows/tests/short-read-mngs/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R1.fastq.gz \
-    fastqs_1=idseq-workflows/tests/short-read-mngs/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R2.fastq.gz \
+    fastqs_0=idseq-workflows/short-read-mngs/test/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R1.fastq.gz \
+    fastqs_1=idseq-workflows/short-read-mngs/test/norg_6__nacc_27__uniform_weight_per_organism__hiseq_reads__v6__R2.fastq.gz \
     -i idseq-workflows/tests/short-read-mngs/local_test.yml --verbose
 ```
 
