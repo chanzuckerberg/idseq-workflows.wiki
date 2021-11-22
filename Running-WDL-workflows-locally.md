@@ -59,7 +59,7 @@ First let’s run the workflow on small, synthetic FASTQ reads using small refer
 #### consensus-genomes
 ```bash
 miniwdl run idseq-workflows/consensus-genome/run.wdl technology=ONT sample=test docker_image_id=<<TAG>> \
-fastqs_0=idseq-workflows/consensus-genome/test/Ct20K.fastq.gz \
+fastqs_0=idseq-workflows/consensus-genome/test/Ct20K.fastq.gz ref_accession_id=MN908947.3 \
 --input idseq-workflows/consensus-genome/test/local_test.yml --verbose
 ```
 #### short-read-mngs
